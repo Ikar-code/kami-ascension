@@ -1,0 +1,40 @@
+/* Mise en page des pages "documentaires" : cartes, palier, charte */
+
+.page { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) 40px; }
+.page-tete {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: clamp(28px, 5vw, 56px) 0 28px;
+  border-bottom: 1px solid var(--grey-dark);
+  margin-bottom: 40px;
+}
+.page-tete h1 {
+  margin: 0; font-family: var(--f-title); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.4rem);
+  letter-spacing: .03em; line-height: 1.05;
+}
+.page-tete p { margin: .6em 0 0; max-width: 52ch; color: var(--paper-dim); font-size: 1.1rem; }
+.page-tete .marque { display: flex; align-items: center; gap: .7rem; font-family: var(--f-title); font-weight: 600; color: var(--paper-dim); text-decoration: none; letter-spacing: .06em; }
+.page-tete .marque .t-kanji { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 2px solid var(--verm-hi); color: var(--verm-hi); font-size: 1.5rem; }
+
+.bloc { margin: 0 0 72px; }
+.bloc > h2 {
+  margin: 0 0 .25em; font-family: var(--f-title); font-weight: 600; font-size: 1.5rem; letter-spacing: .05em;
+}
+.bloc > .chapeau { margin: 0 0 28px; max-width: 62ch; color: var(--paper-dim); }
+
+.grille-cartes {
+  display: flex; flex-wrap: wrap; gap: 36px 28px; padding: 18px 8px 8px;
+}
+.cellule { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cellule figcaption { font-family: var(--f-label); font-weight: 600; color: var(--paper-dim); font-size: 1.05rem; text-align: center; max-width: 16rem; }
+.cellule { margin: 0; }
+
+/* anatomie */
+.anatomie { display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start; padding-top: 14px; }
+.anatomie ol { list-style: none; margin: 0; padding: 0; max-width: 46ch; display: grid; gap: 18px; counter-reset: p; }
+.anatomie li { counter-increment: p; display: grid; grid-template-columns: 2.2rem 1fr; gap: 12px; }
+.anatomie li::before {
+  content: counter(p); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  border: 2px solid var(--verm-hi); font-family: var(--f-title); font-weight: 700; font-size: .95rem; color: var(--paper);
+}
+.anatomie li b { display: block; font-family: var(--f-title); font-weight: 600; letter-spacing: .04em; }
+.anatomie li span { color: var(--paper-dim); }

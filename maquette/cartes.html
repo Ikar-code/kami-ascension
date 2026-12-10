@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les cartes · KAMI: Ascension</title>
+  <link rel="stylesheet" href="css/kami.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="avec-nav">
+<main class="page">
+  <header class="page-tete">
+    <div>
+      <a class="marque" href="index.html"><span class="t-kanji" aria-hidden="true">神</span>KAMI: Ascension</a>
+      <h1 style="margin-top:1.2rem">Les cartes</h1>
+      <p>Huit cartes de départ, cinq catégories. Chaque carte coûte de la croyance, puis recharge avant de revenir dans le paquet.</p>
+    </div>
+  </header>
+
+  <section class="bloc" aria-labelledby="h-depart">
+    <h2 id="h-depart">Le paquet de départ</h2>
+    <p class="chapeau">Les coûts sont ceux du premier palier. Ils sont multipliés par 3 à chaque palier.</p>
+    <div class="grille-cartes" id="depart"></div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-etats">
+    <h2 id="h-etats">Les trois états d'une carte</h2>
+    <p class="chapeau">Une carte jouable est en noir profond. Trop chère, elle se grise et dit combien il manque. En recharge, elle se vide comme un sablier.</p>
+    <div class="grille-cartes" id="etats"></div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-anat">
+    <h2 id="h-anat">Anatomie d'une carte</h2>
+    <p class="chapeau">La carte garde la structure du tarot : le titre se lit dans les deux sens.</p>
+    <div class="anatomie">
+      <div id="anat"></div>
+      <ol>
+        <li><div><b>Coût et catégorie</b><span>Le sceau vermillon donne le prix en croyance. Le kanji à droite nomme la catégorie : 福 bénédiction, 奇 miracle, 罰 châtiment, 守 protection, 啓 inspiration.</span></div></li>
+        <li><div><b>Illustration à l'encre</b><span>Une scène en aplats noirs, blancs et gris. Le vermillon ne sert qu'à un seul élément fort par image.</span></div></li>
+        <li><div><b>Effet et revers</b><span>L'effet en romain, le revers en italique grisé sous le signe ☾. Un châtiment rapporte de la foi par peur, mais rend les fidèles instables.</span></div></li>
+        <li><div><b>Titre inversé</b><span>Le titre, le coût et la catégorie se répètent en bas, la tête en bas, comme sur une carte de tarot.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-betes">
+    <h2 id="h-betes">Les bêtes sacrées</h2>
+    <p class="chapeau">Elles arrivent à 1 000, 5 000 et 20 000 croyants. Chaque bête apporte un bonus, un revers et une carte liée qui rejoint le paquet.</p>
+    <div class="grille-cartes" id="betes"></div>
+  </section>
+</main>
+
+<script src="js/fx.js"></script>
+<script src="js/cartes-data.js"></script>
+<script src="js/cartes.js"></script>
+<script>
+  const K = window.KAMI;
+  document.getElementById("depart").innerHTML = K.cartes.map((c) => K.carteHTML(c)).join("");
+  const cellule = (html, legende) => `<figure class="cellule">${html}<figcaption>${legende}</figcaption></figure>`;
+  document.getElementById("etats").innerHTML =
+    cellule(K.carteHTML(K.parId("pluie")), "Jouable") +
+    cellule(K.carteHTML(K.parId("signe"), { etat: "chere", manque: 38 }), "Trop chère") +
+    cellule(K.carteHTML(K.parId("orage"), { etat: "recharge", p: 62, sec: "0:46" }), "En recharge");
+  document.getElementById("anat").innerHTML = K.carteHTML(K.parId("orage"), { taille: "l" });
+  document.getElementById("betes").innerHTML = K.betes.map((b) => K.carteHTML(b)).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAMI: Ascension · Menu</title>
+  <link rel="stylesheet" href="css/kami.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="avec-nav">
+<main class="menu">
+  <div class="cercles" aria-hidden="true">
+    <svg viewBox="-500 -500 1000 1000">
+      <g class="tourne">
+        <circle r="480" class="pointille"/>
+        <circle r="400" class="trait"/>
+        <circle r="330"/>
+        <circle r="260" class="pointille rouge"/>
+        <circle r="170"/>
+        <path d="M0 -480 V480 M-480 0 H480 M-339 -339 L339 339 M339 -339 L-339 339" stroke="currentColor" stroke-width=".8" fill="none" stroke-dasharray="3 9"/>
+      </g>
+    </svg>
+  </div>
+
+  <figure class="affiche">
+    <img src="assets/affiche.jpg" width="1400" height="1400" alt="KAMI: Ascension. Un soleil rouge derrière un torii et une pagode, titre en calligraphie à l'encre.">
+    <figcaption>Affiche</figcaption>
+  </figure>
+
+  <nav class="entrees" aria-label="Menu principal">
+    <p class="titre-menu"><b aria-hidden="true">神</b>Un village attend son dieu</p>
+    <ul>
+      <li><a class="entree" href="jeu.html"><span class="rang">I</span><span>Continuer</span><span class="detail">Hameau · 7 croyants · 4 min de jeu</span></a></li>
+      <li><a class="entree" href="jeu.html"><span class="rang">II</span><span>Nouvelle partie</span></a></li>
+      <li><a class="entree" href="cartes.html"><span class="rang">III</span><span>Grimoire des cartes</span></a></li>
+      <li><a class="entree" href="#" aria-disabled="true" tabindex="-1"><span class="rang">IV</span><span>Renaissance</span><span class="detail">Disponible à partir de 20 000 croyants</span></a></li>
+      <li><a class="entree" href="#" aria-disabled="true" tabindex="-1"><span class="rang">V</span><span>Options</span></a></li>
+      <li><a class="entree" href="#" aria-disabled="true" tabindex="-1"><span class="rang">VI</span><span>Quitter</span></a></li>
+    </ul>
+    <div class="pied-menu">
+      <span>Maquette de l'étape 0, v0.1</span>
+      <a href="charte.html">Charte graphique</a>
+      <a href="palier.html">Écran de choix</a>
+    </div>
+  </nav>
+</main>
+<script src="js/fx.js"></script>
+</body>
+</html>
