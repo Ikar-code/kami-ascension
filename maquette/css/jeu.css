@@ -211,3 +211,7 @@ html, body { height: 100%; overflow: hidden; overflow: clip; }
   .bascule button { font-size: .85rem; }
   .croyance .par-sec { font-size: .95rem; }
 }
+@media (max-width: 900px) {
+  .haut > * { min-width: 0; }
+  .bascule { flex-direction: column; gap: 6px; }
+}
