@@ -40,7 +40,7 @@ html, body { height: 100%; overflow: hidden; overflow: clip; }
 /* ---- interface ------------------------------------------------------------ */
 .hud {
   position: absolute; inset: 0; pointer-events: none;
-  display: grid; grid-template-rows: auto 1fr auto;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto;
   padding: clamp(14px, 2.2vw, 30px); padding-top: 34px;
 }
 .hud > * { pointer-events: none; }
