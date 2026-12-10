@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charte graphique · KAMI: Ascension</title>
+  <link rel="stylesheet" href="css/kami.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .nuancier { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+    .teinte { margin: 0; }
+    .teinte .pastille { height: 96px; border: 2px solid var(--paper-dim); filter: url(#kami-rough); background: var(--c); }
+    .teinte figcaption { padding-top: 10px; display: grid; gap: 2px; }
+    .teinte b { font-family: var(--f-title); font-weight: 600; letter-spacing: .04em; font-size: 1rem; }
+    .teinte code { font-family: var(--f-label); font-weight: 600; font-size: 1.05rem; color: var(--paper-dim); }
+    .teinte span { font-size: .95rem; color: var(--paper-dim); line-height: 1.3; }
+    .teinte--derive .pastille { border-style: dashed; }
+    .specimens { display: grid; gap: 0; border-top: 1px solid var(--grey-dark); }
+    .specimen { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--grey-dark); }
+    .specimen .nom { font-family: var(--f-label); font-weight: 600; color: var(--paper-dim); font-size: 1.05rem; }
+    .specimen .nom small { display: block; font-family: var(--f-text); font-weight: 400; font-size: .9rem; color: var(--grey); }
+    .specimen .ex-1 { font-family: var(--f-title); font-weight: 700; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: .04em; line-height: 1.1; }
+    .specimen .ex-2 { font-family: var(--f-label); font-weight: 600; font-size: 1.7rem; letter-spacing: .05em; }
+    .specimen .ex-3 { font-family: var(--f-text); font-size: 1.3rem; }
+    .specimen .ex-4 { font-family: var(--f-kanji); font-size: 3.2rem; line-height: 1.1; letter-spacing: .2em; }
+    .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .geo { display: grid; place-items: center; min-height: 260px; border: 1px solid var(--grey-dark); background: var(--ink-2); position: relative; overflow: hidden; }
+    .geo .cercles { position: relative; width: 260px; height: 260px; }
+    .geo .romain { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-title); font-weight: 700; font-size: 2.6rem; }
+    .geo--chiffres { gap: 6px; align-content: center; grid-auto-flow: column; justify-content: center; font-family: var(--f-title); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: .1em; padding: 24px; }
+    .geo--chiffres span { padding: 0 .5em; border-right: 1px dotted var(--grey); }
+    .geo--chiffres span:last-child { border: 0; }
+    .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid var(--paper-dim); }
+    .zones div { min-height: 150px; padding: 14px; display: grid; align-content: end; font-family: var(--f-label); font-weight: 600; background-image: repeating-linear-gradient(35deg, transparent 0 7px, rgba(232, 230, 225, .08) 7px 8px); }
+    .zones .z-joueur { background-color: rgba(139, 30, 45, .5); }
+    .zones .z-neutre { background-color: rgba(138, 138, 138, .12); }
+    .zones .z-rival { background-color: rgba(107, 179, 209, .32); }
+    .zones small { font-family: var(--f-text); font-weight: 400; color: var(--paper); opacity: .85; font-size: .95rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+    .regles { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 70ch; }
+    .regles li { padding-left: 1.4em; position: relative; color: var(--paper-dim); }
+    .regles li::before { content: ""; position: absolute; left: 0; top: .6em; width: .6em; height: .6em; background: var(--verm); transform: rotate(45deg); }
+    .regles b { color: var(--paper); font-weight: 400; font-style: italic; }
+    @media (max-width: 640px) { .specimen { grid-template-columns: 1fr; gap: 6px; } .zones { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="avec-nav">
+<main class="page">
+  <header class="page-tete">
+    <div>
+      <a class="marque" href="index.html"><span class="t-kanji" aria-hidden="true">神</span>KAMI: Ascension</a>
+      <h1 style="margin-top:1.2rem">Charte graphique</h1>
+      <p>Une gravure à l'encre sur papier ancien : noir, blanc cassé, gris, et une seule couleur d'accent par état.</p>
+    </div>
+  </header>
+
+  <section class="bloc" aria-labelledby="h-couleurs">
+    <h2 id="h-couleurs">Couleurs</h2>
+    <p class="chapeau">Cinq couleurs du document de conception. Trois dérivés servent à la lisibilité sur fond noir.</p>
+    <div class="nuancier">
+      <figure class="teinte" style="--c:#0d0d12"><div class="pastille"></div><figcaption><b>Noir profond</b><code>#0d0d12</code><span>Fond, aplats, cartes jouables.</span></figcaption></figure>
+      <figure class="teinte" style="--c:#e8e6e1"><div class="pastille"></div><figcaption><b>Blanc cassé</b><code>#e8e6e1</code><span>Cadres et texte.</span></figcaption></figure>
+      <figure class="teinte" style="--c:#8a8a8a"><div class="pastille"></div><figcaption><b>Gris papier</b><code>#8a8a8a</code><span>Cartes trop chères, revers, filets.</span></figcaption></figure>
+      <figure class="teinte" style="--c:#8b1e2d"><div class="pastille"></div><figcaption><b>Vermillon du joueur</b><code>#8b1e2d</code><span>Sélection, zones dominées, sceaux de coût.</span></figcaption></figure>
+      <figure class="teinte" style="--c:#6bb3d1"><div class="pastille"></div><figcaption><b>Bleu glacé</b><code>#6bb3d1</code><span>Rivaux et magie.</span></figcaption></figure>
+      <figure class="teinte teinte--derive" style="--c:#c8374a"><div class="pastille"></div><figcaption><b>Vermillon clair</b><code>#c8374a</code><span>Dérivé : petit texte et traits fins en vermillon.</span></figcaption></figure>
+      <figure class="teinte teinte--derive" style="--c:#15151c"><div class="pastille"></div><figcaption><b>Encre 2</b><code>#15151c</code><span>Dérivé : panneaux sur fond noir.</span></figcaption></figure>
+      <figure class="teinte teinte--derive" style="--c:#4b4b54"><div class="pastille"></div><figcaption><b>Gris encre</b><code>#4b4b54</code><span>Dérivé : filets, pistes, états éteints.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-typo">
+    <h2 id="h-typo">Typographie</h2>
+    <p class="chapeau">Toutes les polices sont gratuites (licence OFL) et incluses dans le dépôt, donc la maquette fonctionne hors ligne.</p>
+    <div class="specimens">
+      <div class="specimen"><div class="nom">Cinzel<small>titres, chiffres, boutons</small></div><div class="ex-1">Pluie sur les rizières</div></div>
+      <div class="specimen"><div class="nom">Cormorant SC<small>étiquettes, catégories</small></div><div class="ex-2">Bénédiction · recharge 60 s</div></div>
+      <div class="specimen"><div class="nom">IM Fell English<small>effets, revers, récits</small></div><div class="ex-3">Le bonheur des villageois monte de 0,2 pendant 2 min. <i>Les rivaux gagnent 0,01 de puissance.</i></div></div>
+      <div class="specimen"><div class="nom">Yuji Boku<small>kanji des catégories et du sceau</small></div><div class="ex-4">神 福 奇 罰 守 啓</div></div>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-geo">
+    <h2 id="h-geo">Géométrie sacrée</h2>
+    <p class="chapeau">Cercles concentriques, pointillés et chiffres romains habillent le menu, les écrans de choix et les paliers.</p>
+    <div class="duo">
+      <div class="geo">
+        <div class="cercles" style="color:var(--grey)" aria-hidden="true">
+          <svg viewBox="-130 -130 260 260"><circle r="124" class="pointille"/><circle r="100" class="trait"/><circle r="76"/><circle r="56" class="pointille rouge"/><circle r="40"/>
+          <path d="M0 -124 V124 M-124 0 H124" stroke="currentColor" stroke-width=".7" fill="none" stroke-dasharray="3 7"/></svg>
+          <div class="romain">III</div>
+        </div>
+      </div>
+      <div class="geo geo--chiffres" aria-label="Les six paliers"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span><span>VI</span></div>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-monde">
+    <h2 id="h-monde">La carte montre la bataille de foi</h2>
+    <p class="chapeau">Pas d'interface en plus : la teinte du sol dit qui domine. Vermillon pour le joueur, bleu glacé pour un rival, gris pour un village qui ne croit à personne.</p>
+    <div class="zones">
+      <div class="z-joueur">Zone du joueur<small>La foi sincère domine.</small></div>
+      <div class="z-neutre">Village voisin<small>Pas encore conquis.</small></div>
+      <div class="z-rival">Zone d'un rival<small>Un yokai, un kami ou le temple.</small></div>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-btn">
+    <h2 id="h-btn">Boutons</h2>
+    <p class="chapeau">Cadre épais et irrégulier, tracé au pinceau. Au survol, le fond devient vermillon.</p>
+    <div class="btns">
+      <a class="btn" href="#h-btn">Continuer</a>
+      <a class="btn" href="#h-btn" style="--x:1">Accueillir la bête</a>
+      <button class="btn" disabled>Renaissance</button>
+      <a class="btn btn--petit" href="#h-btn">Pause</a>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="h-regles">
+    <h2 id="h-regles">Règles de style</h2>
+    <ul class="regles">
+      <li><b>Une seule couleur d'accent par état.</b> Le vermillon pour ce que fait le joueur, le bleu glacé pour ce que font les rivaux. Jamais les deux sur le même élément.</li>
+      <li><b>Un seul élément fort par illustration.</b> Un disque, un éclair, un torii en vermillon : le reste reste noir, blanc et gris.</li>
+      <li><b>Les cadres sont irréguliers.</b> Les cartes, panneaux et boutons passent par le filtre de pinceau. Les textes restent nets.</li>
+      <li><b>Le grain recouvre tout.</b> Une texture de papier ancien se pose par-dessus les pages et la scène.</li>
+      <li><b>Le mouvement est rare.</b> Pétales, fumée, halo du sanctuaire et boules de lumière. Rien ne bouge pour décorer l'interface.</li>
+    </ul>
+  </section>
+</main>
+<script src="js/fx.js"></script>
+</body>
+</html>

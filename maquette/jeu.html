@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écran de jeu · KAMI: Ascension</title>
+  <link rel="stylesheet" href="css/kami.css">
+  <link rel="stylesheet" href="css/jeu.css">
+</head>
+<body data-nav="haut">
+<main class="jeu" id="jeu">
+  <div class="scene" id="scene"></div>
+  <div class="flash" id="flash"></div>
+  <div class="annonce" id="annonce" role="status" aria-live="polite"></div>
+
+  <div class="demo" role="group" aria-label="Vitesse de la démonstration">
+    Maquette, vitesse
+    <button type="button" data-v="1" aria-pressed="true">×1</button>
+    <button type="button" data-v="10" aria-pressed="false">×10</button>
+    <button type="button" data-v="60" aria-pressed="false">×60</button>
+  </div>
+
+  <div class="hud">
+    <header class="haut">
+      <div class="gauche">
+        <section class="panneau croyance" aria-label="Croyance">
+          <h2>Croyance</h2>
+          <div class="nombre" id="croyance">62</div>
+          <div class="par-sec">+<b id="ps">0,55</b> par seconde</div>
+        </section>
+        <section class="panneau alerte" id="alerte" aria-label="Alerte">
+          <h3 id="alerte-titre">Fumée à l'horizon</h3>
+          <p id="alerte-texte">Des bandits approchent du village. Garde une carte de protection en main.</p>
+          <div class="chrono"><time id="alerte-temps">0:42</time><span class="barre"><i id="alerte-barre"></i></span></div>
+        </section>
+        <section class="panneau foi" aria-label="Foi du village">
+          <h3>Foi du village</h3>
+          <div class="barre-foi" id="barre-foi" role="img" aria-label="Répartition de la foi"></div>
+          <div class="legende">
+            <span style="--c:var(--paper)">Sincère</span>
+            <span style="--c:var(--verm-hi)">Peur</span>
+            <span style="--c:var(--ice)">Rivale</span>
+          </div>
+          <div class="compte" id="compte-croyants"></div>
+        </section>
+      </div>
+
+      <div class="palier" aria-label="Palier">
+        <div class="sceau">
+          <svg viewBox="0 0 108 108" aria-hidden="true">
+            <circle class="anneau-ext" cx="54" cy="54" r="52"/>
+            <circle class="fond" cx="54" cy="54" r="44"/>
+            <circle class="piste" cx="54" cy="54" r="38"/>
+            <circle class="jauge" id="jauge" cx="54" cy="54" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+          </svg>
+          <div class="chiffre" id="palier-chiffre">I</div>
+        </div>
+        <div class="nom" id="palier-nom">Hameau</div>
+        <div class="prog" id="palier-prog">7 sur 50 croyants</div>
+      </div>
+
+      <div class="droite">
+        <section class="panneau vue" aria-label="Vue">
+          <h3>Vue</h3>
+          <div class="anneaux">
+            <svg viewBox="0 0 64 64" aria-hidden="true" id="vue-anneaux">
+              <circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="4" />
+            </svg>
+            <div>
+              <div class="vue-nom" id="vue-nom">Le village</div>
+              <div class="vue-sous" id="vue-sous">Prochain dézoom au palier II.</div>
+            </div>
+          </div>
+          <div class="bascule" role="group" aria-label="Aperçu des paliers">
+            <button type="button" data-vue="hameau" aria-pressed="true">Hameau</button>
+            <button type="button" data-vue="vallee" aria-pressed="false">Vallée</button>
+          </div>
+        </section>
+        <section class="panneau fiche" id="fiche" aria-live="polite"></section>
+        <div class="actions"><a class="btn btn--petit" href="index.html">Pause</a></div>
+      </div>
+    </header>
+
+    <div></div>
+
+    <footer class="bas">
+      <div class="pile">
+        <div class="paquet" aria-label="Paquet"><i></i><i></i><i></i><b id="paquet-n">5</b><span>Paquet</span></div>
+      </div>
+      <div class="main-cartes" id="main" aria-label="Main de 3 cartes"></div>
+      <div class="recharges" aria-label="Cartes en recharge">
+        <h3>En recharge</h3>
+        <div id="recharges"></div>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script src="js/fx.js"></script>
+<script src="js/cartes-data.js"></script>
+<script src="js/cartes.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* ==========================================================================
+   KAMI: Ascension — maquette visuelle (étape 0)
+   Palette, typographie et composants communs à toutes les pages.
+   Couleurs : celles du document de conception (section "Direction artistique").
+   ========================================================================== */
+
+@font-face { font-family: "Cinzel"; font-weight: 400; src: url("../assets/fonts/cinzel-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cinzel"; font-weight: 600; src: url("../assets/fonts/cinzel-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cinzel"; font-weight: 700; src: url("../assets/fonts/cinzel-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant SC"; font-weight: 500; src: url("../assets/fonts/cormorant-sc-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant SC"; font-weight: 600; src: url("../assets/fonts/cormorant-sc-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: normal; src: url("../assets/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url("../assets/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Boku"; src: url("../assets/fonts/yuji-boku-kami.woff") format("woff"); font-display: swap; }
+
+:root {
+  /* Palette officielle */
+  --ink: #0d0d12;          /* noir profond : fond, aplats */
+  --paper: #e8e6e1;        /* blanc cassé : cadres, texte */
+  --grey: #8a8a8a;         /* gris papier */
+  --verm: #8b1e2d;         /* accent du joueur : sélection, zones dominées */
+  --ice: #6bb3d1;          /* accent des rivaux et de la magie */
+
+  /* Dérivés (lisibilité sur fond noir) */
+  --ink-2: #15151c;
+  --ink-3: #1f1f29;
+  --paper-dim: #b4b1a9;
+  --grey-dark: #4b4b54;
+  --verm-hi: #c8374a;      /* le vermillon, éclairci pour du petit texte */
+
+  --f-title: "Cinzel", "Trajan Pro", serif;
+  --f-label: "Cormorant SC", "Cinzel", serif;
+  --f-text: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --f-kanji: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+
+  --gutter: clamp(16px, 3vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-text);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--verm-hi); outline-offset: 3px; }
+
+/* Grain de papier ancien sur toute la page */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: .10;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Typographie
+   -------------------------------------------------------------------------- */
+.t-titre { font-family: var(--f-title); font-weight: 600; letter-spacing: .04em; }
+.t-label { font-family: var(--f-label); font-weight: 600; letter-spacing: .04em; color: var(--paper-dim); }
+.t-kanji { font-family: var(--f-kanji); font-weight: 400; }
+.t-effet { font-family: var(--f-text); }
+
+/* --------------------------------------------------------------------------
+   Illustrations à l'encre (classes utilisées dans les SVG inline)
+   -------------------------------------------------------------------------- */
+.i-line  { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.i-thin  { fill: none; stroke: var(--paper); stroke-width: .8; stroke-linecap: round; opacity: .75; }
+.i-fill  { fill: var(--paper); }
+.i-ink   { fill: var(--ink); stroke: var(--paper); stroke-width: 1.4; stroke-linejoin: round; }
+.i-grey  { fill: #50505a; }
+.i-grey2 { fill: #2c2c35; }
+.i-mist  { fill: var(--paper); opacity: .16; }
+.i-red   { fill: var(--verm); }
+.i-redhi { fill: var(--verm-hi); }
+.i-redline { fill: none; stroke: var(--verm-hi); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.i-ice   { fill: var(--ice); }
+
+/* --------------------------------------------------------------------------
+   Boutons à l'encre
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  padding: .7em 1.6em;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--f-title); font-weight: 600; font-size: 1rem; letter-spacing: .08em;
+  color: var(--paper); text-decoration: none;
+  isolation: isolate;
+  transition: color .2s;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border: 3px solid var(--paper);
+  background: var(--ink);
+  filter: url(#kami-rough);
+  transition: background .2s, border-color .2s;
+}
+.btn:hover::before, .btn:focus-visible::before { background: var(--verm); border-color: var(--paper); }
+.btn[disabled], .btn[aria-disabled="true"] { color: var(--grey); cursor: not-allowed; }
+.btn[disabled]::before, .btn[aria-disabled="true"]::before { border-color: var(--grey-dark); background: var(--ink-2); }
+.btn--petit { font-size: .82rem; padding: .45em 1.1em; }
+.btn--petit::before { border-width: 2px; }
+
+/* --------------------------------------------------------------------------
+   Cartes (structure du tarot : titre en haut, titre inversé en bas)
+   Toutes les dimensions sont en em : la carte grandit avec --u.
+   -------------------------------------------------------------------------- */
+.carte {
+  --u: 15px;                       /* 1em de carte : 15px => carte de 240 x 384 */
+  position: relative;
+  flex: none;
+  width: calc(16 * var(--u));
+  height: calc(25.6 * var(--u));
+  font-size: var(--u);
+  line-height: 1.25;
+  color: var(--paper);
+  font-family: var(--f-title);
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), filter .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.carte__cadre {
+  position: absolute; inset: 0;
+  border: .36em solid var(--paper);
+  background:
+    radial-gradient(120% 60% at 50% 0%, #1b1b24 0%, transparent 70%),
+    var(--ink);
+  filter: url(#kami-rough);
+  transition: border-color .2s;
+}
+.carte__fil {                      /* filet intérieur */
+  position: absolute; inset: .72em;
+  border: 1px solid var(--grey-dark);
+  pointer-events: none;
+}
+.carte__corps {
+  position: absolute; inset: .9em;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: .4em;
+}
+.carte__tete, .carte__pied {
+  display: grid;
+  grid-template-columns: 2.1em 1fr 2.1em;
+  align-items: center;
+  gap: .4em;
+  min-height: 2.2em;
+}
+.carte__pied { transform: rotate(180deg); border-top: 1px solid var(--grey-dark); padding-top: .25em; }
+.carte__titre {
+  margin: 0; text-align: center;
+  font-weight: 600; font-size: .98em; letter-spacing: .05em; line-height: 1.1;
+  text-wrap: balance;
+}
+.carte__cout {
+  width: 2em; height: 2em; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--verm);
+  border: .12em solid var(--paper);
+  font-weight: 700; font-size: .95em;
+}
+.carte__cout[data-grand="1"] { font-size: .8em; }
+.carte__glyphe {
+  width: 2em; height: 2em; display: grid; place-items: center;
+  font-family: var(--f-kanji); font-size: 1.55em; line-height: 1; color: var(--paper);
+}
+.carte__art {
+  position: relative;
+  border: .14em solid var(--paper);
+  background: #1a1a22;
+  overflow: hidden;
+  aspect-ratio: 140 / 100;
+}
+.carte__art svg { display: block; width: 100%; height: 100%; }
+.carte__bande {
+  display: flex; align-items: center; justify-content: center; gap: .5em;
+  font-family: var(--f-label); font-weight: 600; font-size: .86em; letter-spacing: .06em;
+  color: var(--paper-dim);
+}
+.carte__bande::before, .carte__bande::after { content: ""; height: 1px; flex: 1; background: var(--grey-dark); }
+.carte__texte {
+  font-family: var(--f-text);
+  font-size: .9em; line-height: 1.28;
+  padding: .1em .15em 0;
+  text-align: center;
+  display: flex; flex-direction: column; justify-content: center; gap: .35em;
+  text-wrap: pretty;
+}
+.carte__revers { font-style: italic; color: var(--grey); font-size: .92em; }
+.carte__revers::before { content: "☾ "; font-style: normal; }
+.carte__recharge { font-family: var(--f-label); font-weight: 600; letter-spacing: .04em; font-size: .9em; color: var(--paper-dim); text-align: center; }
+
+/* états */
+.carte:hover, .carte:focus-visible, .carte.est-choisie { transform: translateY(-.9em); }
+.carte:hover .carte__cadre, .carte:focus-visible .carte__cadre, .carte.est-choisie .carte__cadre { border-color: var(--verm-hi); }
+.carte:hover::after, .carte:focus-visible::after, .carte.est-choisie::after {
+  content: ""; position: absolute; inset: -.4em; z-index: -1;
+  background: radial-gradient(closest-side, rgba(139, 30, 45, .55), transparent);
+  filter: blur(.6em);
+}
+
+.carte--chere { cursor: not-allowed; }
+.carte--chere .carte__cadre { border-color: var(--grey-dark); }
+.carte--chere .carte__corps { filter: grayscale(1); opacity: .45; }
+.carte--chere .carte__cout { background: var(--grey-dark); }
+.carte--chere:hover { transform: none; }
+.carte--chere:hover .carte__cadre { border-color: var(--grey-dark); }
+.carte--chere:hover::after { display: none; }
+.carte__manque {
+  position: absolute; left: 50%; bottom: 3.1em; transform: translateX(-50%);
+  padding: .25em .8em; white-space: nowrap;
+  background: var(--ink); border: 1px solid var(--grey);
+  font-family: var(--f-label); font-weight: 600; font-size: .92em; color: var(--paper);
+  z-index: 3;
+}
+
+.carte--recharge { cursor: default; }
+.carte--recharge .carte__corps { filter: grayscale(1); opacity: .5; }
+.carte--recharge .carte__cadre { border-color: var(--grey-dark); }
+.carte--recharge:hover { transform: none; }
+.carte--recharge:hover .carte__cadre { border-color: var(--grey-dark); }
+.carte--recharge:hover::after { display: none; }
+.carte__sablier {
+  position: absolute; inset: .9em; z-index: 2;
+  display: grid; place-items: center;
+  background: conic-gradient(from 0deg, transparent calc(var(--p, 0) * 1%), rgba(13, 13, 18, .72) 0);
+}
+.carte__sablier b {
+  display: grid; place-items: center; width: 4.2em; height: 4.2em; border-radius: 50%;
+  background: var(--ink); border: .14em solid var(--paper);
+  font-family: var(--f-title); font-weight: 700; font-size: 1.05em;
+}
+
+/* variante : bête sacrée (les lignes de texte sont des paires étiquette / valeur) */
+.carte--bete .carte__art { aspect-ratio: 140 / 72; }
+.carte--bete .carte__texte { align-items: stretch; justify-content: flex-start; text-align: left; gap: .3em; font-size: .82em; line-height: 1.22; }
+.carte--bete .carte__texte p { margin: 0; }
+.carte--bete .carte__texte b { font-family: var(--f-label); font-weight: 600; letter-spacing: .04em; color: var(--paper-dim); margin-right: .3em; }
+.carte--bete .carte__texte .revers { color: var(--grey); font-style: italic; }
+
+/* petites cartes : ajuste --u sur le conteneur */
+.carte--s { --u: 11px; }
+.carte--m { --u: 13px; }
+.carte--l { --u: 17px; }
+
+/* --------------------------------------------------------------------------
+   Géométrie sacrée : cercles concentriques, pointillés
+   -------------------------------------------------------------------------- */
+.cercles { position: absolute; pointer-events: none; color: var(--grey-dark); }
+.cercles svg { width: 100%; height: 100%; overflow: visible; }
+.cercles circle { fill: none; stroke: currentColor; stroke-width: 1; }
+.cercles .pointille { stroke-dasharray: 2 7; stroke-linecap: round; }
+.cercles .trait { stroke-dasharray: 22 10; }
+.cercles .rouge { stroke: var(--verm); stroke-width: 1.6; }
+
+/* --------------------------------------------------------------------------
+   Navigation des pages de la maquette
+   -------------------------------------------------------------------------- */
+.nav-maquette {
+  position: fixed; z-index: 90; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; gap: .2rem; padding: .25rem;
+  background: rgba(13, 13, 18, .92); border: 1px solid var(--grey-dark);
+  font-family: var(--f-label); font-weight: 600; font-size: .95rem;
+}
+.nav-maquette a { padding: .25em .85em; text-decoration: none; color: var(--paper-dim); }
+.nav-maquette a:hover { color: var(--paper); background: var(--ink-3); }
+.nav-maquette a[aria-current="page"] { background: var(--verm); color: var(--paper); }
+body.avec-nav { padding-bottom: 60px; }
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

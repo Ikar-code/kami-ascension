@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choix de carte · KAMI: Ascension</title>
+  <link rel="stylesheet" href="css/kami.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .choix { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: 28px; padding: 70px var(--gutter) 90px; text-align: center; overflow: hidden; }
+    .choix .cercles { z-index: -1; left: 50%; top: 52%; width: min(1100px, 130vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
+    .choix .cercles .tourne { transform-origin: 50% 50%; animation: tourne 220s linear infinite; }
+    @keyframes tourne { to { transform: rotate(360deg); } }
+    .choix .sceau-p { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--paper-dim); background: var(--ink); font-family: var(--f-title); font-weight: 700; font-size: 1.7rem; outline: 1px dotted var(--grey); outline-offset: 6px; }
+    .choix h1 { margin: 0; font-family: var(--f-title); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: .04em; }
+    .choix .sous { margin: 0; max-width: 56ch; color: var(--paper-dim); font-size: 1.15rem; text-wrap: balance; }
+    .trois { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px clamp(18px, 3vw, 44px); padding: 20px 0 8px; }
+    .trois .carte { transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s, filter .2s; }
+    .trois.a-choisi .carte:not(.est-choisie) { opacity: .5; filter: grayscale(.6); }
+    .valider { display: grid; justify-items: center; gap: 10px; min-height: 90px; }
+    .valider .msg { margin: 0; min-height: 1.5em; font-size: 1.05rem; color: var(--paper-dim); }
+    .onglets { position: fixed; z-index: 91; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: rgba(13, 13, 18, .92); border: 1px solid var(--grey-dark); }
+    .onglets button { padding: .3em 1em; background: none; border: 0; cursor: pointer; font-family: var(--f-label); font-weight: 600; font-size: 1.02rem; color: var(--paper-dim); }
+    .onglets button[aria-selected="true"] { background: var(--verm); color: var(--paper); }
+    .onglets button:hover { color: var(--paper); }
+  </style>
+</head>
+<body class="avec-nav">
+<div class="onglets" role="tablist" aria-label="Type de choix">
+  <button role="tab" id="t-carte" aria-selected="true" aria-controls="choix">Nouveau palier</button>
+  <button role="tab" id="t-bete" aria-selected="false" aria-controls="choix">Bête sacrée</button>
+</div>
+
+<main class="choix" id="choix" role="tabpanel">
+  <div class="cercles" aria-hidden="true">
+    <svg viewBox="-500 -500 1000 1000"><g class="tourne">
+      <circle r="480" class="pointille"/><circle r="410" class="trait"/><circle r="340"/><circle r="270" class="pointille rouge"/><circle r="200"/>
+      <path d="M0 -480 V480 M-480 0 H480 M-339 -339 L339 339 M339 -339 L-339 339" stroke="currentColor" stroke-width=".8" fill="none" stroke-dasharray="3 9"/>
+    </g></svg>
+  </div>
+
+  <div class="sceau-p" id="sceau" aria-hidden="true">II</div>
+  <h1 id="titre">Palier II : le village</h1>
+  <p class="sous" id="sous">Ton village compte 50 croyants. Choisis une carte parmi trois pour l'ajouter à ton paquet.</p>
+  <div class="trois" id="trois"></div>
+  <div class="valider">
+    <button type="button" class="btn" id="ok" disabled>Ajouter au paquet</button>
+    <p class="msg" id="msg" role="status">Choisis une carte.</p>
+  </div>
+</main>
+
+<script src="js/fx.js"></script>
+<script src="js/cartes-data.js"></script>
+<script src="js/cartes.js"></script>
+<script>
+  const K = window.KAMI, $ = (s) => document.querySelector(s);
+  const modes = {
+    carte: {
+      sceau: "II", titre: "Palier II : le village",
+      sous: "Ton village compte 50 croyants. Choisis une carte parmi trois pour l'ajouter à ton paquet.",
+      ok: "Ajouter au paquet", vide: "Choisis une carte.", fait: (c) => `${c.nom} rejoint ton paquet.`,
+      choix: ["guerison", "brouillard", "courage"].map((id) => ({ id, etat: "jouable" })),
+    },
+    bete: {
+      sceau: "IV", titre: "Un sanctuaire se met à luire",
+      sous: "Tu comptes 1 000 croyants. Trois bêtes sacrées se présentent. Une seule restera dans ton village.",
+      ok: "Accueillir la bête", vide: "Choisis une bête.", fait: (c) => `${c.nom} veille désormais sur le village.`,
+      choix: ["renard", "cerf", "koi"].map((id) => ({ id })),
+    },
+  };
+  let mode = "carte", pris = null;
+
+  function afficher() {
+    const m = modes[mode]; pris = null;
+    $("#sceau").textContent = m.sceau; $("#titre").textContent = m.titre; $("#sous").textContent = m.sous;
+    $("#ok").textContent = m.ok; $("#ok").disabled = true; $("#msg").textContent = m.vide;
+    $("#trois").className = "trois";
+    $("#trois").innerHTML = m.choix.map((c) => K.carteHTML(K.parId(c.id), { taille: "l" })).join("");
+    document.querySelectorAll("#trois .carte").forEach((el, i) => {
+      const choisir = () => {
+        if ($("#ok").dataset.fait) return;
+        document.querySelectorAll("#trois .carte").forEach((x) => x.classList.remove("est-choisie"));
+        el.classList.add("est-choisie"); $("#trois").classList.add("a-choisi");
+        pris = m.choix[i].id; $("#ok").disabled = false;
+        $("#msg").textContent = K.parId(pris).nom + ", choisie.";
+      };
+      el.addEventListener("click", choisir);
+      el.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), choisir()));
+    });
+    delete $("#ok").dataset.fait;
+  }
+  $("#ok").addEventListener("click", () => {
+    if (!pris) return;
+    $("#msg").textContent = modes[mode].fait(K.parId(pris));
+    $("#ok").disabled = true; $("#ok").dataset.fait = "1";
+  });
+  [["#t-carte", "carte"], ["#t-bete", "bete"]].forEach(([sel, m]) =>
+    $(sel).addEventListener("click", () => {
+      mode = m; afficher();
+      $("#t-carte").setAttribute("aria-selected", String(m === "carte")); $("#t-bete").setAttribute("aria-selected", String(m === "bete"));
+    })
+  );
+  afficher();
+</script>
+</body>
+</html>
